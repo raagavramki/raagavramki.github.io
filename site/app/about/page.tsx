@@ -3,7 +3,7 @@ import gallery from "@/lib/data/gallery.json"
 import Link from "next/link"
 import Image from "next/image"
 
-const portrait = { src: "/photos/portrait.webp", width: 788, height: 1400 }
+const portrait = { src: "/images/portrait.webp", width: 788, height: 1400 }
 
 export const metadata = { title: "About", alternates: { canonical: "/about/" } }
 

@@ -2,7 +2,7 @@ import Link from "next/link"
 import Photo from "@/components/Photo"
 import LandingContact from "@/components/LandingContact"
 
-const presenting = { src: "/photos/presenting.webp", width: 1182, height: 665 }
+const presenting = { src: "/images/presenting.webp", width: 1182, height: 665 }
 
 export default function HomePage() {
   return (

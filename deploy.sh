@@ -12,7 +12,7 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 
 # Paths in the repo root that are NOT build output and must never be touched.
-PROTECTED=(site .git .claude .gitignore .nojekyll deploy.sh deploy.ps1 package-lock.json node_modules .DS_Store)
+PROTECTED=(site photos .git .claude .gitignore .nojekyll deploy.sh deploy.ps1 package-lock.json node_modules .DS_Store)
 
 is_protected() {
   local p

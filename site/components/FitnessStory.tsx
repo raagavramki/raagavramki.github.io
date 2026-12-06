@@ -2,8 +2,8 @@ import Photo from "./Photo"
 import ExtLink from "@/components/ExtLink"
 import TimelineProgress from "./TimelineProgress"
 
-const poster = { src: "/photos/poster.webp", width: 666, height: 1182 }
-const presenting = { src: "/photos/presenting.webp", width: 1182, height: 665 }
+const poster = { src: "/images/poster.webp", width: 666, height: 1182 }
+const presenting = { src: "/images/presenting.webp", width: 1182, height: 665 }
 
 const coverage = [
   ["The Times of India", "Indian youth set custom goals as fitness apps turn unfit", "https://timesofindia.indiatimes.com/city/hyderabad/indian-youth-set-custom-goals-as-fitness-apps-turn-unfit/articleshow/130502970.cms"],

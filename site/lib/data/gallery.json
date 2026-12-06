@@ -1,79 +1,79 @@
 {
   "photography": [
     {
-      "src": "/photos/lakes.webp",
+      "src": "/images/lakes.webp",
       "width": 1024,
       "height": 768,
       "caption": "The lake below the ridge"
     },
     {
-      "src": "/photos/snowy.webp",
+      "src": "/images/snowy.webp",
       "width": 768,
       "height": 1024,
       "caption": "Snowfield"
     },
     {
-      "src": "/photos/montserrat.webp",
+      "src": "/images/montserrat.webp",
       "width": 768,
       "height": 1024,
       "caption": "Montserrat"
     },
     {
-      "src": "/photos/sunset.webp",
+      "src": "/images/sunset.webp",
       "width": 1024,
       "height": 768,
       "caption": "Last light on the horizon"
     },
     {
-      "src": "/photos/rainy-day.webp",
+      "src": "/images/rainy-day.webp",
       "width": 1050,
       "height": 1400,
       "caption": "Streetlights after rain"
     },
     {
-      "src": "/photos/milky-way.webp",
+      "src": "/images/milky-way.webp",
       "width": 360,
       "height": 480,
       "caption": "The Milky Way"
     },
     {
-      "src": "/photos/charminar-hyd.webp",
+      "src": "/images/charminar-hyd.webp",
       "width": 1050,
       "height": 1400,
       "caption": "Charminar, Hyderabad"
     },
     {
-      "src": "/photos/matterhorn.webp",
+      "src": "/images/matterhorn.webp",
       "width": 768,
       "height": 1024,
       "caption": "The Matterhorn"
     },
     {
-      "src": "/photos/ice-in-swiss.webp",
+      "src": "/images/ice-in-swiss.webp",
       "width": 768,
       "height": 1024,
       "caption": "Swiss ice"
     },
     {
-      "src": "/photos/sky.webp",
+      "src": "/images/sky.webp",
       "width": 768,
       "height": 1024,
       "caption": "Light through cloud"
     },
     {
-      "src": "/photos/temple-2.webp",
+      "src": "/images/temple-2.webp",
       "width": 360,
       "height": 480,
       "caption": "Temple tower"
     },
     {
-      "src": "/photos/temple.webp",
+      "src": "/images/temple.webp",
       "width": 360,
       "height": 480,
       "caption": "Painted columns"
     },
     {
-      "src": "/photos/flight.webp",
+      "src": "/images/flight.webp",
       "width": 360,
       "height": 480,
       "caption": "From the cabin window"
@@ -81,19 +81,19 @@
   ],
   "debate": [
     {
-      "src": "/photos/debate-1.webp",
+      "src": "/images/debate-1.webp",
       "width": 1086,
       "height": 724,
       "caption": "The debate society together."
     },
     {
-      "src": "/photos/debate-2.webp",
+      "src": "/images/debate-2.webp",
       "width": 1400,
       "height": 788,
       "caption": "During a debate session."
     },
     {
-      "src": "/photos/debate-3.webp",
+      "src": "/images/debate-3.webp",
       "width": 1086,
       "height": 724,
       "caption": "With fellow debaters."
