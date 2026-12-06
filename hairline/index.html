@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bricolage tray: watch, notebook and phone</title>
+<meta name="description" content="A line drawing of a tray holding a smartwatch, a paper notebook and a phone, the mix people assemble to track their fitness.">
+<style>
+:root{--bg:#eeede5;--ink:#203328;--muted:#515d54;--line:#d3d4c9;--clay:#944934;
+--hairline-plate:var(--bg);--hairline-hi:var(--clay);--hairline-edge:var(--muted);
+--hairline-mid:color-mix(in srgb,var(--muted) 40%,var(--bg));--hairline-lo:var(--line)}
+*{box-sizing:border-box}
+html{color-scheme:light}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+#stage{width:100%;height:100%;min-height:0;aspect-ratio:auto}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;border-top:1px solid var(--line)}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay);text-decoration:underline;text-underline-offset:3px}
+#read{color:var(--muted)}
+a:focus-visible,#stage:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="stage" role="img" aria-label="A tray holding a smartwatch, a paper notebook and a phone"></div>
+<footer><a href="/research/adaptive-fitness-tracking/" target="_top">Read the fitness study</a><span id="read" aria-live="polite"></span></footer>
+<script src="/hairline/kernel.js"></script>
+<script>
+function hairline(figure) {
+  const stage = document.getElementById("stage");
+  const out = document.getElementById("read");
+  HL.inject(document);
+  stage.setAttribute("data-hairline", figure.name);
+  const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+  const read = { set textContent(v) { out.textContent = v === "rest" ? "" : v; } };
+  figure.mount({ stage, svg, read }, figure.range[1]);
+}
+</script>
+<script>if (new URLSearchParams(location.search).has("inline")) { const a = document.querySelector("footer a"); if (a) a.remove(); }</script>
+<script src="/hairline/bricolage.js"></script>
+</body>
+</html>
