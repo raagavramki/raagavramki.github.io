@@ -36,7 +36,7 @@ export default function ProjectsBrowser({ projects, filters, groups, publishedSl
 
   return (
     <>
-      <div className="mb-3 flex flex-wrap gap-3" role="group" aria-label="Filter projects by area">
+      <div className="filter-rail" role="group" aria-label="Filter projects by area">
         {filters.map((o) => {
           const active = filter === o.key
           return (
@@ -45,17 +45,15 @@ export default function ProjectsBrowser({ projects, filters, groups, publishedSl
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(o.key)}
-              className={`focus-ring min-h-[44px] rounded-full border px-5 text-sm font-medium transition-colors ${
-                active ? "border-ink bg-ink text-white" : "border-line text-ink hover:border-ink/40"
-              }`}
+              className="filter-segment focus-ring"
             >
-              {o.label}
+              {o.label}<span aria-hidden="true">{projects.filter(p => o.key === "all" || p.category === o.key).length}</span>
             </button>
           )
         })}
       </div>
       <p className="mb-12 text-sm text-muted" aria-live="polite">
-        {total} project{total === 1 ? "" : "s"}. Those marked &ldquo;Case study&rdquo; have a full write-up.
+        {total} project{total === 1 ? "" : "s"}.
       </p>
 
       <div className="space-y-16">

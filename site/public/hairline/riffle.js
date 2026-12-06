@@ -14,7 +14,7 @@ const {
   tdone, tset, tval, tween, disposer, mk, place, pointer, reflect, register,
 } = HL;
 
-const N = 8, W = 84, H = 54, G = 13, TW = 22, TH = 7, TABS = [6, 31, 56], TK = 1.4;
+const N = 3, W = 84, H = 54, G = 26, TW = 22, TH = 7, TABS = [6, 31, 56], TK = 1.4;
 const REST = -12, BACK = -24, FWD = 20, LIFT = 16;
 const X0 = -5, X1 = W + 5, Y0 = -9, Y1 = (N - 1) * G + 9, WH = 20, WR = 6, WT = 2.4;
 
@@ -146,10 +146,11 @@ function mount({ stage, svg, read }, value) {
     B.wake();
   }
 
-  bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+  bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => {} }));
   bag.add(() => svg.replaceChildren());
 
   return {
+    select: setActive,
     set: (v) => { stag = v; },
     destroy: bag.dispose,
   };

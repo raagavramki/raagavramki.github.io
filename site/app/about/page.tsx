@@ -1,3 +1,5 @@
+import Album from "@/components/Album"
+import gallery from "@/lib/data/gallery.json"
 import Link from "next/link"
 import Image from "next/image"
 import Photo from "@/components/Photo"
@@ -20,17 +22,20 @@ export default function AboutPage() {
         </div>
         <Image src={portrait} alt="Raagav Ramakrishnan" className="w-full max-w-xs rounded-sm" />
       </div>
-      <section className="mt-12 folio-section">
+      <section className="mt-12 folio-section interests-page">
         <h2>Outside work</h2>
         <p>I enjoy photography, hiking and spending time in nature.</p>
         <div className="grid items-start gap-5 sm:grid-cols-2">
           <Photo image={hikeOne} caption="On a snow-covered ridge." />
           <Photo image={hikeTwo} caption="Evergreens along the trail." />
         </div>
+        <h3>Photography</h3>
+        <Album entries={gallery.photography} />
         <h3>Reading</h3>
         <p>My shelves lean towards psychology and literature. Albert Camus is a writer I keep returning to.</p>
         <h3>Debate</h3>
         <p>At IIIT Hyderabad I led weekly debate sessions and competed alongside the people I helped train.</p>
+        <Album entries={gallery.debate} />
       </section>
       <Link href="/resume/" className="story-link">View my CV →</Link>
     </main>

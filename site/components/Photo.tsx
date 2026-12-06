@@ -12,7 +12,7 @@ export default function Photo({ image, caption, priority = false }: {
   const dialog = useRef<HTMLDialogElement>(null)
   return (
     <figure>
-      <button type="button" className="photo-open focus-ring" onClick={() => dialog.current?.showModal()} aria-label={`Enlarge photograph: ${caption}`}>
+      <button type="button" className="photo-open focus-ring" onClick={() => dialog.current?.showModal()} aria-label={`Enlarge image: ${caption}`}>
         <Image src={image} alt={caption} priority={priority} className="w-full" />
         <Expand size={16} aria-hidden="true" />
       </button>

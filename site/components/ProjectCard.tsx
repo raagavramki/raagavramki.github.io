@@ -1,3 +1,4 @@
+import Photo from "./Photo"
 import Link from "next/link"
 
 import type { ArchiveProject } from "@/lib/data/types"
@@ -14,13 +15,14 @@ export default function ProjectCard({
 
   return (
     <article className="card card-lift group relative flex h-full flex-col p-5 focus-within:ring-2 focus-within:ring-accent">
+      {project.figure && <div className="project-figure"><Photo image={project.figure} caption={project.figure.caption} /></div>}
       <p className="text-xs text-muted">
         {project.meta}
         {internal ? <span className="font-medium text-ink"> · Case study</span> : null}
       </p>
       <h3 className="mt-2 text-xl leading-snug text-ink">
         {internal ? (
-          <Link href={internal} className="after:absolute after:inset-0 after:content-[''] focus:outline-none">
+          <Link href={internal} className="focus-ring hover:underline">
             {project.title}
           </Link>
         ) : (
@@ -31,9 +33,9 @@ export default function ProjectCard({
       <p className="mt-3 text-xs text-muted">{project.tags.join(" · ")}</p>
       <div className="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 pt-4 text-sm">
         {internal ? (
-          <span className="tap font-medium text-ink">
+          <Link href={internal} className="tap font-medium text-ink">
             Read case study <span aria-hidden="true">&nbsp;→</span>
-          </span>
+          </Link>
         ) : null}
         {project.href ? (
           <a

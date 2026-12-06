@@ -14,7 +14,7 @@ export default function PublicationEntry({ pub }: { pub: Publication }) {
         </span>
         <span className="badge">{pub.status === "published" ? "Published" : "Under review"}</span>
       </div>
-      <h3 className="text-lg font-semibold leading-snug text-ink">{pub.title}</h3>
+      <h3 className="reading-title">{pub.title}</h3>
       <p className="text-sm text-muted">
         {pub.authors.map((a, i) => (
           <span key={a}>

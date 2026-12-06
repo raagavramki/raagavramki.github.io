@@ -14,7 +14,7 @@ export default function HomePage() {
           <p className="cover-intro">I study how people fit technology into their lives, and build systems around what I learn.</p>
           <Link className="cover-link" href="/about/">About me <span aria-hidden="true">↗</span></Link>
         </div>
-        <iframe className="field-cards" title="Interactive field cards by Hairline" src="/hairline/index.html" />
+        <iframe className="field-cards" title="Browse three selected projects" src="/hairline/index.html" />
       </section>
       <section aria-labelledby="work-title" className="work-index">
         <h2 id="work-title">Selected work</h2>

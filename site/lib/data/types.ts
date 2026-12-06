@@ -50,6 +50,7 @@ export type CaseStudySection = {
   paragraphs?: string[]
   bullets?: string[]
   table?: { caption: string; head: string[]; rows: string[][] }
+  figures?: { src: string; width: number; height: number; caption: string }[]
   diagram?: Diagram
 }
 
@@ -77,6 +78,7 @@ export type CaseStudy = {
 }
 
 export type ArchiveProject = {
+  figure?: { src: string; width: number; height: number; caption: string }
   category: ProjectCategory
   meta: string
   title: string

@@ -179,24 +179,21 @@ export const engineeringCaseStudies: CaseStudy[] = [
     sections: [
       {
         id: "problem",
-        title: "Problem and motivation",
-        paragraphs: ["Segmentation scores alone do not help a radiologist; predictions must be viewable in tools they already use."],
+        title: "What happens to a mask after inference?",
+        paragraphs: [
+          "I had two questions at Hitbase. Which training choices would improve a model on post-treatment glioma scans? And once the model had labelled the voxels, how could I inspect those labels on the original scan?",
+          "The second question turned into a geometry problem. A mask and a scan can have the same dimensions and still disagree about left and right. During the release audit we found mirrored masks and DICOM tags that described a different orientation from the pixels. Correcting those and adding a numerical alignment check became as important to the viewer as the model itself.",
+        ],
       },
       { id: "role", title: "My role", paragraphs: ["This was a prototype built at Hitbase within Cloud Ambassadors, using only open BraTS data. I built the training and inference code, the NIfTI-to-DICOM conversion, and the connection to the PACS and viewer."] },
       {
         id: "design",
-        title: "System design",
-        diagram: {
-          caption: "How a scan becomes a reviewable overlay.",
-          steps: [
-            { label: "BraTS 2024 data", note: "T1, T1c, T2, FLAIR volumes" },
-            { label: "Training", note: "MONAI SwinUNETR, 128^3 patches, Dice-CE loss, early stopping" },
-            { label: "Inference", note: "sliding window with test-time augmentation" },
-            { label: "NIfTI to DICOM", note: "segmentation overlays" },
-            { label: "Orthanc PACS + OHIF", note: "ET, SNFH, NETC and RC colour-coded" },
-            { label: "React viewer", note: "slice navigation, windowing, overlay controls" },
-          ],
-        },
+        title: "Two routes from a scan to an overlay",
+        paragraphs: [
+          "In the model pipeline, the four MR sequences enter Swin UNETR together. Sliding-window inference writes a labelled NIfTI mask in scan space.",
+          "For PACS review, the bridge converts the scan to DICOM series and the masks to DICOM SEG. Orthanc serves them over DICOMweb to OHIF, where the reader can toggle regions across sequences. A second, lighter path uses FastAPI and SQLite to send axial slices and an overlay directly to a React viewer.",
+        ],
+        figures: [{ src: "/projects/mri-viewer.webp", width: 1650, height: 899, caption: "OHIF showing four sequences and the reference segmentation. Scan data: BraTS 2024, Synapse syn53708249 (CC BY-NC 4.0)." }],
       },
       {
         id: "implementation",
@@ -204,7 +201,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
         bullets: [
           "Network: the MONAI implementation of Swin UNETR (Hatamizadeh et al.), feature size 48, four input channels and five output classes (background plus ET, SNFH, NETC and RC). The architecture is used as published; the work is the pipeline around it.",
           "Training: 128^3 patches, AdamW at 1e-4 with cosine decay, Dice + cross-entropy loss, batch 1-2 with 4-step gradient accumulation, up to 300 epochs with early stopping (patience 25), checkpointing and hardware-aware configuration.",
-          "Metrics: BraTS-style Dice and HD95; HD95 is computed on a subset of validation batches to save compute.",
+          "Metrics: Dice on labels present in a random validation crop. HD95 was sampled periodically on eight crops.",
           "Viewing: predictions are converted from NIfTI to DICOM, stored in Orthanc and displayed in OHIF, plus a React/TypeScript viewer with Cornerstone3D overlays.",
           "Deployment: containerised for Vertex AI on GCP.",
         ],
@@ -212,6 +209,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
       {
         id: "evaluation",
         title: "Evaluation",
+        figures: [{ src: "/projects/mri-dice.webp", width: 1280, height: 672, caption: "Validation Dice by epoch, reconstructed from the three training logs." }, { src: "/projects/mri-loss.webp", width: 1280, height: 544, caption: "Training and validation loss over the recorded runs." }],
         table: {
           caption: "Mean validation Dice on BraTS 2024 data, from the training logs.",
           head: ["Run", "Best mean val Dice", "At epoch", "Early stop at"],
@@ -221,7 +219,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
           ],
         },
         paragraphs: [
-          "The augmented run reached a mean Dice of 0.778 across tumour sub-regions on the BraTS validation data. We had no clinical partner to evaluate the viewer in practice, so the project ended at the prototype stage.",
+          "The augmented run reached 0.7775 mean crop Dice. Of 325 validation scans, 276 came from patients also represented in training. This limits what the curves tell us about new patients. We had no clinical partner to evaluate the viewer in practice, so the project ended at the prototype stage.",
         ],
       },
       {
@@ -231,7 +229,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
           "3D volumes are memory-heavy, which limits batch size to 1-2 and makes gradient accumulation necessary.",
           "HD95 on a subset of batches is cheaper but is not a full-validation figure.",
           "First-time DICOM conversion takes 30-60 seconds per patient.",
-          "Data augmentation made the biggest difference between the two runs (mean Dice 0.660 to 0.778).",
+          "Augmentation and crop size changed together, so the difference between runs cannot be assigned to either change alone.",
         ],
       },
     ],
@@ -242,10 +240,10 @@ export const engineeringCaseStudies: CaseStudy[] = [
 
 export const archiveProjects: ArchiveProject[] = [
   { category: "nlp", meta: "NLP & Agents", title: "Neuroanatomy SME Agent", slug: "neuroanatomy-sme-agent", desc: "Retrieval-augmented neuroanatomy Q&A and quiz agent with hybrid search and reranking.", tags: ["HuggingFace", "PyTorch", "LangChain"], href: "https://github.com/raagavramki/Subject-Matter-Expert-Agentic-AI" },
-  { category: "nlp", meta: "NLP & Agents", title: "Multilingual SLM", slug: "multilingual-slm", desc: "3B-token English/Tamil/Mizo corpus, 96k Unigram tokenizer, 140M-parameter Gemma3-style LM, LoRA fine-tuning.", tags: ["HuggingFace", "PyTorch", "LoRA"], href: "https://github.com/raagavramki/multilingual-slm" },
-  { category: "vision", meta: "Computer Vision", title: "Vision Transformers from Scratch", desc: "ViT and Differential ViT on CIFAR-10: 83.69% (ViT) and 84.38% (DiffViT) after benchmarking 11 configurations; DINO attention maps.", tags: ["PyTorch", "Transformers", "CIFAR-10"], href: "https://github.com/raagavramki/vision-transformer" },
-  { category: "vision", meta: "Computer Vision", title: "FCN Semantic Segmentation", desc: "FCN-32/16/8 with VGG-16 backbone and bilinear upsampling; 83.3% test mIoU on a 13-class dataset with fine-tuned backbone.", tags: ["PyTorch", "VGG", "Segmentation"], href: "https://github.com/raagavramki/FCN" },
-  { category: "ml", meta: "Machine Learning", title: "CNN-RNN OCR Pipeline", desc: "CNN feature extractor with attention-equipped RNN; 99.1% character-level accuracy (ANCC) on word-level OCR.", tags: ["PyTorch", "OCR", "LSTM"], href: "https://github.com/raagavramki/OCR-CNN-RNN" },
+  { category: "nlp", meta: "NLP & Agents", title: "Multilingual SLM", slug: "multilingual-slm", figure: { src: "/projects/slm-perplexity.webp", width: 640, height: 480, caption: "Average validation perplexity during pretraining." }, desc: "3B-token English/Tamil/Mizo corpus, 96k Unigram tokenizer, 140M-parameter Gemma3-style LM, LoRA fine-tuning.", tags: ["HuggingFace", "PyTorch", "LoRA"], href: "https://github.com/raagavramki/multilingual-slm" },
+  { category: "vision", meta: "Computer Vision", title: "Vision Transformers from Scratch", figure: { src: "/projects/vit-attention.webp", width: 389, height: 411, caption: "CLS attention at the first transformer layer." }, desc: "ViT and Differential ViT on CIFAR-10: 83.69% (ViT) and 84.38% (DiffViT) after benchmarking 11 configurations; DINO attention maps.", tags: ["PyTorch", "Transformers", "CIFAR-10"], href: "https://github.com/raagavramki/vision-transformer" },
+  { category: "vision", meta: "Computer Vision", title: "FCN Semantic Segmentation", figure: { src: "/projects/fcn-predictions.webp", width: 366, height: 1250, caption: "FCN-16s predictions alongside test images and reference masks." }, desc: "FCN-32/16/8 with VGG-16 backbone and bilinear upsampling; 83.3% test mIoU on a 13-class dataset with fine-tuned backbone.", tags: ["PyTorch", "VGG", "Segmentation"], href: "https://github.com/raagavramki/FCN" },
+  { category: "ml", meta: "Machine Learning", title: "CNN-RNN OCR Pipeline", figure: { src: "/projects/ocr-mismatch.webp", width: 640, height: 480, caption: "A one-character reading error on the word Golgotha." }, desc: "CNN feature extractor with attention-equipped RNN; 99.1% character-level accuracy (ANCC) on word-level OCR.", tags: ["PyTorch", "OCR", "LSTM"], href: "https://github.com/raagavramki/OCR-CNN-RNN" },
   { category: "ml", meta: "Machine Learning", title: "MLP from Scratch", desc: "MLP with customizable layers, activations and optimizers, built to develop intuition for gradient flow.", tags: ["NumPy", "PyTorch", "Wandb"], href: "https://github.com/raagavramki/MLP--from-scratch" },
   { category: "systems", meta: "Systems & Hardware", title: "Y86-64 Pipelined Processor", desc: "Pipelined Y86-64 processor with hazard detection, validated with waveform testbenches.", tags: ["Verilog", "Pipelining", "Testbenches"], href: "https://github.com/raagavramki/Y86-64-ISA-Processor" },
   { category: "systems", meta: "Systems & Hardware", title: "BPSK Modulation System", desc: "BPSK audio transmission over AWGN and noiseless channels with rectangular and raised-cosine pulse shaping.", tags: ["MATLAB", "DSP", "Communications"], href: "https://github.com/raagavramki/BPSK-Modulation" },

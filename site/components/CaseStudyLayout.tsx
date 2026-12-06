@@ -1,3 +1,5 @@
+import MriRoutes from "./MriRoutes"
+import Photo from "./Photo"
 import FitnessStory from "./FitnessStory"
 import Link from "next/link"
 
@@ -73,6 +75,8 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
                       <RichText text={p} />
                     </p>
                   ))}
+                  {study.slug === "glioma-mri-pipeline" && s.id === "design" && <MriRoutes />}
+                  {s.figures?.map(fig => <Photo key={fig.src} image={fig} caption={fig.caption} />)}
                   {s.diagram ? <Diagram diagram={s.diagram} /> : null}
                   {s.table ? (
                     <div className="overflow-x-auto">
