@@ -1,4 +1,6 @@
 import Album from "@/components/Album"
+import BookShelf from "@/components/BookShelf"
+import { books } from "@/lib/data/books"
 import gallery from "@/lib/data/gallery.json"
 import Link from "next/link"
 import Image from "next/image"
@@ -25,7 +27,12 @@ export default function AboutPage() {
         <h3>Photography</h3>
         <Album entries={gallery.photography} />
         <h3>Reading</h3>
-        <p>My shelves lean towards psychology and literature. Albert Camus is a writer I keep returning to.</p>
+        <p>My shelves lean towards psychology and literature. Albert Camus is a writer I keep returning to. Drag the shelf or use the arrow keys, and select the book in front to open it.</p>
+        <BookShelf books={books} initial={books.findIndex((b) => b.slug === "stranger")} />
+        <details className="shelf-list">
+          <summary>All {books.length} books as a list</summary>
+          <ul>{books.map((b) => <li key={b.slug}>{b.title} <span>by {b.author}</span></li>)}</ul>
+        </details>
         <h3>Debate</h3>
         <p>At IIIT Hyderabad I led weekly debate sessions and competed alongside the people I helped train.</p>
         <Album entries={gallery.debate} />
