@@ -31,7 +31,7 @@ const mono = IBM_Plex_Mono({
 
 const SITE_URL = "https://raagavramki.github.io"
 const DESCRIPTION =
-  "Research in Human-Computer Interaction and human-AI interaction, and machine learning systems engineering. CHI EA 2026. IIIT Hyderabad."
+  "HCI and human–AI interaction research, and machine learning engineering, by Raagav Ramakrishnan. CHI EA 2026. IIIT Hyderabad."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -1,27 +1,28 @@
 import { profile } from "@/lib/content"
+import ExtLink from "@/components/ExtLink"
 
 // Static year - updated at build time, avoids hydration mismatch
 const CURRENT_YEAR = 2026
 
 export default function Footer() {
   return (
-    <footer className="mb-20 border-t border-line bg-white py-10 md:mb-0">
+    <footer className="border-t border-line bg-card py-10">
       <div className="container">
         <div className="flex flex-col items-center gap-4 text-center">
           <ul className="flex flex-wrap items-center justify-center gap-x-8 text-sm">
             <li>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="tap focus-ring text-muted hover:text-ink">
+              <ExtLink href={profile.github} className="tap focus-ring text-muted hover:text-ink">
                 GitHub
-              </a>
+              </ExtLink>
             </li>
             <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="tap focus-ring text-muted hover:text-ink">
+              <ExtLink href={profile.linkedin} className="tap focus-ring text-muted hover:text-ink">
                 LinkedIn
-              </a>
+              </ExtLink>
             </li>
             <li>
               <a href={`mailto:${profile.email}`} className="tap focus-ring text-muted hover:text-ink">
-                {profile.email}
+                Email
               </a>
             </li>
           </ul>

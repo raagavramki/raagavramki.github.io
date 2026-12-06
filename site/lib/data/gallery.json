@@ -1,6 +1,24 @@
 {
   "photography": [
     {
+      "src": "/photos/lakes.webp",
+      "width": 1024,
+      "height": 768,
+      "caption": "The lake below the ridge"
+    },
+    {
+      "src": "/photos/snowy.webp",
+      "width": 768,
+      "height": 1024,
+      "caption": "Snowfield"
+    },
+    {
+      "src": "/photos/montserrat.webp",
+      "width": 768,
+      "height": 1024,
+      "caption": "Montserrat"
+    },
+    {
       "src": "/photos/sunset.webp",
       "width": 1024,
       "height": 768,
@@ -16,7 +34,7 @@
       "src": "/photos/milky-way.webp",
       "width": 360,
       "height": 480,
-      "caption": "The Milky Way above the trees"
+      "caption": "The Milky Way"
     },
     {
       "src": "/photos/charminar-hyd.webp",
@@ -31,34 +49,16 @@
       "caption": "The Matterhorn"
     },
     {
-      "src": "/photos/montserrat.webp",
-      "width": 768,
-      "height": 1024,
-      "caption": "Montserrat"
-    },
-    {
       "src": "/photos/ice-in-swiss.webp",
       "width": 768,
       "height": 1024,
       "caption": "Swiss ice"
     },
     {
-      "src": "/photos/lakes.webp",
-      "width": 1024,
-      "height": 768,
-      "caption": "The lake below the ridge"
-    },
-    {
       "src": "/photos/sky.webp",
       "width": 768,
       "height": 1024,
       "caption": "Light through cloud"
-    },
-    {
-      "src": "/photos/snowy.webp",
-      "width": 768,
-      "height": 1024,
-      "caption": "Snowfield"
     },
     {
       "src": "/photos/temple-2.webp",

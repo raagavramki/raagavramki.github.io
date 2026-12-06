@@ -1,6 +1,7 @@
 import MriRoutes from "./MriRoutes"
 import Photo from "./Photo"
 import FitnessStory from "./FitnessStory"
+import StudyArc from "./StudyArc"
 import Link from "next/link"
 
 import ArtifactLinks from "@/components/ArtifactLinks"
@@ -37,10 +38,9 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
       <article className="section-hero">
         <div className="container max-w-3xl">
           <Link href={back.href} className="tap link-underline focus-ring text-sm text-muted hover:text-ink">
-            ← {back.label}
+            {back.label}
           </Link>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="label">{isResearch ? "Research" : "Engineering"}</span>
             <span className="badge">
               <RichText text={study.statusLabel} />
             </span>
@@ -50,7 +50,7 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
           <dl className="mb-8 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
             {study.meta.map((m) => (
               <div key={m.label}>
-                <dt className="label">{m.label}</dt>
+                <dt className="text-sm text-muted">{m.label}</dt>
                 <dd className="mt-1 text-ink">
                   <RichText text={m.value} />
                 </dd>
@@ -62,7 +62,7 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
             <RichText text={study.summary} />
           </p>
 
-          {study.slug === "adaptive-fitness-tracking" && <FitnessStory />}
+          {study.slug === "adaptive-fitness-tracking" && <StudyArc />}
           <TableOfContents items={study.sections.map(({ id, title }) => ({ id, title }))} />
 
           <div className="mt-10 space-y-12">
@@ -76,6 +76,12 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
                     </p>
                   ))}
                   {study.slug === "glioma-mri-pipeline" && s.id === "design" && <MriRoutes />}
+                  {study.slug === "adaptive-fitness-tracking" && s.id === "findings" && (
+                    <figure className="tray-figure">
+                      <iframe title="Line drawing of a tray holding a smartwatch, a paper notebook and a phone" src="/hairline/?inline" loading="lazy" />
+                      <figcaption>Bricolage: one person&rsquo;s tracking, split across a watch, a notebook and a phone. Point at an item to pull it out.</figcaption>
+                    </figure>
+                  )}
                   {s.figures?.map(fig => <Photo key={fig.src} image={fig} caption={fig.caption} />)}
                   {s.diagram ? <Diagram diagram={s.diagram} /> : null}
                   {s.table ? (
@@ -118,14 +124,16 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
               </section>
             ))}
 
+            {study.slug === "adaptive-fitness-tracking" && <FitnessStory />}
+
             {pub ? (
               <section id="citation" className="scroll-mt-24">
                 <h2 className="mb-4 text-2xl font-serif">Publication</h2>
-                <PublicationEntry pub={pub} />
+                <PublicationEntry pub={pub} onCaseStudy />
               </section>
             ) : null}
 
-            {study.artifacts.length > 0 ? (
+            {!pub && study.artifacts.length > 0 ? (
               <section id="artifacts" className="scroll-mt-24">
                 <h2 className="mb-4 text-2xl font-serif">Artifacts</h2>
                 <ArtifactLinks links={study.artifacts} />

@@ -1,48 +1,41 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Selected work index</title>
+<title>Bricolage tray: watch, notebook and phone</title>
+<meta name="description" content="A line drawing of a tray holding a smartwatch, a paper notebook and a phone, the mix people assemble to track their fitness.">
 <style>
+:root{--bg:#eeede5;--ink:#203328;--muted:#515d54;--line:#d3d4c9;--clay:#944934;
+--hairline-plate:var(--bg);--hairline-hi:var(--clay);--hairline-edge:var(--muted);
+--hairline-mid:color-mix(in srgb,var(--muted) 40%,var(--bg));--hairline-lo:var(--line)}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#efece2;color:#303e34;font:12px ui-monospace,monospace}
-#stage{width:100%;height:100%;min-height:0}
-#stage svg{width:100%;height:100%}
-.controls{padding:8px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d2d1c5}
-a{color:#923f2c;font:600 15px system-ui;text-underline-offset:3px} button{font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;min-height:32px}
+html{color-scheme:light}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
+#stage{width:100%;height:100%;min-height:0;aspect-ratio:auto}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;border-top:1px solid var(--line)}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--clay);text-decoration:underline;text-underline-offset:3px}
+#read{color:var(--muted)}
+a:focus-visible,#stage:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
-<div id="stage" role="img" aria-label="Three index cards for the fitness study, Synarchy report and MRI prototype"></div>
-<div class="controls"><div><small>SELECTED WORK</small><br><a id="entry" href="/research/adaptive-fitness-tracking/" target="_top">Fitness self-tracking →</a></div><div><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div></div>
-<script src="./kernel.js"></script>
+</head>
+<body>
+<div id="stage" role="img" aria-label="A tray holding a smartwatch, a paper notebook and a phone"></div>
+<footer><a href="/research/adaptive-fitness-tracking/" target="_top">Read the fitness study</a><span id="read" aria-live="polite"></span></footer>
+<script src="/hairline/kernel.js"></script>
 <script>
 function hairline(figure) {
   const stage = document.getElementById("stage");
-  const entry = document.getElementById("entry");
-  const projects = [
-    ["Fitness self-tracking", "/research/adaptive-fitness-tracking/"],
-    ["AI and livelihoods", "/work/#synarchy"],
-    ["MRI segmentation", "/projects/glioma-mri-pipeline/"]
-  ];
-  let selected = 0;
+  const out = document.getElementById("read");
   HL.inject(document);
-  stage.dataset.hairline = figure.name;
+  stage.setAttribute("data-hairline", figure.name);
   const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
-  const read = {
-    set textContent(value) {
-      const index = Number(value) - 1;
-      if (!projects[index]) return;
-      selected = index;
-      entry.textContent = projects[index][0] + " →";
-      entry.href = projects[index][1];
-    }
-  };
-  const cards = figure.mount({stage, svg, read}, figure.range[1]);
-  function select(index) { cards.select(projects.length - 1 - index); }
-  document.getElementById("prev").onclick = () => select((selected + 2) % 3);
-  document.getElementById("next").onclick = () => select((selected + 1) % 3);
-  select(0);
+  const read = { set textContent(v) { out.textContent = v === "rest" ? "" : v; } };
+  figure.mount({ stage, svg, read }, figure.range[1]);
 }
 </script>
-<script type="module" src="./riffle.js"></script>
+<script>if (new URLSearchParams(location.search).has("inline")) { const a = document.querySelector("footer a"); if (a) a.remove(); }</script>
+<script src="/hairline/bricolage.js"></script>
+</body>
 </html>

@@ -1,4 +1,5 @@
 import type { ArtifactLink } from "@/lib/data/types"
+import ExtLink from "@/components/ExtLink"
 
 export default function ArtifactLinks({ links }: { links: ArtifactLink[] }) {
   if (links.length === 0) return null
@@ -6,15 +7,9 @@ export default function ArtifactLinks({ links }: { links: ArtifactLink[] }) {
     <ul className="flex flex-wrap gap-3">
       {links.map((l) => (
         <li key={l.href}>
-          <a
-            href={l.href}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-outline focus-ring"
-            aria-label={`${l.label} (opens in a new tab)`}
-          >
-            {l.label} ↗
-          </a>
+          <ExtLink href={l.href} className="btn btn-outline focus-ring">
+            {l.label}
+          </ExtLink>
         </li>
       ))}
     </ul>

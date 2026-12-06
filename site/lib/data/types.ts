@@ -22,6 +22,7 @@ export type Publication = {
   date?: string
   venue: string
   venueShort?: string
+  article?: string
   pages?: string
   publisher?: string
   doi?: string
@@ -90,19 +91,3 @@ export type ArchiveProject = {
   slug?: string
 }
 
-export type Experience = {
-  id: string
-  kind: "research" | "industry" | "leadership"
-  title: string
-  org: string
-  orgNote?: string
-  /** Lab / unit inside the org, if any. */
-  unit?: string
-  advisor?: string
-  location?: string
-  time: string
-  topic?: string
-  bullets: string[]
-  /** Retained as data but not displayed (e.g. bullets absent from the latest CV). */
-  archivedBullets?: string[]
-}

@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo, useState, type PointerEvent } from "react"
 
 import ProjectCard from "@/components/ProjectCard"
 import type { ArchiveProject, ProjectCategory, ProjectFilter } from "@/lib/data/types"
@@ -32,10 +32,21 @@ export default function ProjectsBrowser({ projects, filters, groups, publishedSl
     [filter, groups, projects, published]
   )
 
+  // Pointer spotlight on the cards (adapted from HextaUI's Spotlight Card on 21st.dev):
+  // one delegated handler writes the pointer position into CSS variables on the hovered card.
+  const spotlight = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return
+    const card = (e.target as HTMLElement).closest<HTMLElement>(".card-lift")
+    if (!card) return
+    const r = card.getBoundingClientRect()
+    card.style.setProperty("--mx", `${e.clientX - r.left}px`)
+    card.style.setProperty("--my", `${e.clientY - r.top}px`)
+  }
+
   const total = sections.reduce((n, g) => n + g.items.length, 0)
 
   return (
-    <>
+    <div onPointerMove={spotlight}>
       <div className="filter-rail" role="group" aria-label="Filter projects by area">
         {filters.map((o) => {
           const active = filter === o.key
@@ -65,7 +76,7 @@ export default function ProjectsBrowser({ projects, filters, groups, publishedSl
               </h2>
               <p className="mt-1 text-sm text-muted">{g.blurb}</p>
             </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
               {g.items.map((p) => (
                 <ProjectCard key={p.title} project={p} hasCaseStudy={!!p.slug && published.has(p.slug)} />
               ))}
@@ -73,6 +84,6 @@ export default function ProjectsBrowser({ projects, filters, groups, publishedSl
           </section>
         ))}
       </div>
-    </>
+    </div>
   )
 }

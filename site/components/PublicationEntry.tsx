@@ -2,15 +2,16 @@ import Link from "next/link"
 
 import { RichText } from "@/components/Tbd"
 import type { Publication } from "@/lib/data/types"
+import ExtLink from "@/components/ExtLink"
 
 const OWNER = "Raagav Ramakrishnan"
 
-export default function PublicationEntry({ pub }: { pub: Publication }) {
+export default function PublicationEntry({ pub, onCaseStudy = false }: { pub: Publication; onCaseStudy?: boolean }) {
   return (
     <article className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-mono text-xs text-muted">
-          {pub.venueShort ?? pub.venue} · {pub.date ?? pub.year}
+          {pub.venueShort ?? pub.venue}, {pub.date ?? pub.year}
         </span>
         <span className="badge">{pub.status === "published" ? "Published" : "Under review"}</span>
       </div>
@@ -25,6 +26,7 @@ export default function PublicationEntry({ pub }: { pub: Publication }) {
       </p>
       <p className="text-sm text-muted italic">
         {pub.venue}
+        {pub.article ? `, Article ${pub.article}` : ""}
         {pub.pages ? `, pp. ${pub.pages}` : ""}
         {pub.publisher ? `. ${pub.publisher}` : ""}
       </p>
@@ -35,16 +37,16 @@ export default function PublicationEntry({ pub }: { pub: Publication }) {
       ) : null}
       <div className="flex flex-wrap gap-x-5 text-sm">
         {pub.doi ? (
-          <a className="tap link-underline text-ink focus-ring" href={pub.doi} target="_blank" rel="noreferrer">
+          <ExtLink className="tap link-underline text-ink focus-ring" href={pub.doi}>
             DOI
-          </a>
+          </ExtLink>
         ) : null}
         {pub.openAccessUrl ? (
-          <a className="tap link-underline text-ink focus-ring" href={pub.openAccessUrl} target="_blank" rel="noreferrer">
+          <ExtLink className="tap link-underline text-ink focus-ring" href={pub.openAccessUrl}>
             PDF
-          </a>
+          </ExtLink>
         ) : null}
-        {pub.caseStudySlug ? (
+        {pub.caseStudySlug && !onCaseStudy ? (
           <Link className="tap link-underline text-ink focus-ring" href={`/research/${pub.caseStudySlug}/`}>
             Read case study
           </Link>

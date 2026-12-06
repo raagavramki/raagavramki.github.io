@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal"
 import { archiveProjects, projectFilters, projectGroups, publicEngineering } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Course Projects",
+  title: "Course projects",
   alternates: { canonical: "/projects/" },
   description:
     "Engineering and machine learning work: retrieval-augmented agents, multilingual language models, computer vision and hardware systems, with detailed case studies.",
@@ -19,10 +19,7 @@ export default function ProjectsPage() {
       <section className="section-hero">
         <div className="container">
           <Reveal>
-            <span className="label">Projects</span>
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="mb-6 mt-6 text-3xl font-serif md:text-4xl">Course projects</h1>
+            <h1 className="mb-6">Course projects</h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mb-12 max-w-2xl text-muted">
