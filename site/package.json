@@ -6,24 +6,19 @@
   "scripts": {
     "dev": "node node_modules/next/dist/bin/next dev",
     "build": "node node_modules/next/dist/bin/next build",
-    "start": "node node_modules/next/dist/bin/next start",
-    "export": "node node_modules/next/dist/bin/next build"
+    "start": "python3 -m http.server 3000 --directory out",
+    "export": "node node_modules/next/dist/bin/next build",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "preview": "python3 -m http.server 4173 --directory out",
+    "check": "node scripts/check-site.mjs"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
     "@paper-design/shaders-react": "^0.0.71",
-    "@radix-ui/react-slot": "^1.2.4",
-    "@react-three/fiber": "^9.5.0",
-    "@types/three": "^0.182.0",
-    "class-variance-authority": "^0.7.1",
     "framer-motion": "^11.0.0",
-    "gsap": "^3.14.2",
     "lucide-react": "^0.563.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tailwind-merge": "^3.4.0",
-    "three": "^0.182.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/node": "25.0.10",

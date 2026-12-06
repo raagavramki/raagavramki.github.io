@@ -1,177 +1,40 @@
-import Image from "next/image"
 import Link from "next/link"
-import { lazy, Suspense } from "react"
+import Photo from "@/components/Photo"
+import LandingContact from "@/components/LandingContact"
 
-import Card from "@/components/Card"
-import ProjectCard from "@/components/ProjectCard"
-import Reveal from "@/components/Reveal"
-import Section from "@/components/Section"
-import { InteractiveHoverButton } from "@/components/InteractiveHoverButton"
-import { profile, projects, resumeSections } from "@/lib/content"
-
-// Lazy load heavy components below the fold
-const ContactSection = lazy(() => import("@/components/ContactSection"))
-
-const FEATURED_IDS = [
-  "Neuroanatomy SME Agent",
-  "Vision Transformers from Scratch",
-  "MLP from Scratch",
-]
-
-const featuredProjects = FEATURED_IDS.map((t) => projects.find((p) => p.title === t)).filter((p): p is (typeof projects)[number] => p !== undefined)
-
+const presenting = { src: "/images/presenting.webp", width: 1182, height: 665 }
 
 export default function HomePage() {
   return (
-    <main id="main">
-      {/* Hero */}
-      <section className="section-hero pt-16 md:pt-24 relative">
-
-        <div className="container grid gap-12 lg:gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center relative z-10">
-          <div className="space-y-8">
-            {/* <Reveal>
-              <div className="min-h-[40px] flex items-center justify-center">
-                <GooeyText
-                  texts={profile.kicker}
-                  morphTime={0.6}
-                  cooldownTime={1}
-                  textClassName="text-base md:text-lg font-extrabold tracking-wide uppercase text-ink whitespace-nowrap"
-                />
-              </div>
-            </Reveal> */}
-            <Reveal delay={0.05}>
-              <h1>{profile.name}</h1>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="space-y-2 max-w-xl">
-                <p className="lead">{profile.summaryLine1}</p>
-                <p className="lead">{profile.summaryLine2}</p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <div className="flex flex-wrap gap-4 pt-2">
-                <Link href="/projects" className="btn btn-primary">
-                  Explore my Work
-                </Link>
-                <Link href="/resume" className="btn btn-outline">
-                  Resume
-                </Link>
-              </div>
-            </Reveal>
-            <Reveal delay={0.25}>
-              <InteractiveHoverButton
-                idleText="Say hello"
-                hoverText={profile.email}
-                href={`mailto:${profile.email}`}
-                showArrow={false}
-              />
-            </Reveal>
-          </div>
-          <Reveal delay={0.2} direction="left">
-            <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-soft">
-              <Image
-                src={profile.avatar}
-                alt={`${profile.name} portrait`}
-                width={600}
-                height={600}
-                className="w-full h-auto"
-                priority
-                fetchPriority="high"
-                decoding="async"
-              />
-            </div>
-          </Reveal>
+    <main id="main" className="container pb-14">
+      <section className="cover">
+        <h1>Raagav<br /><em>Ramakrishnan</em></h1>
+        <div className="cover-copy">
+          <p className="cover-intro">I pair HCI fieldwork with ML engineering: understand how people use technology, then build for it.</p>
+          <Link className="cover-link" href="/about/">About me</Link>
         </div>
       </section>
-
-      {/* Experience Preview */}
-      <Section
-        id="experience"
-        title="Experience"
-        description="Current work in ML research and industry."
-        ordinal={1}
-      >
-        <div className="grid gap-6 lg:grid-cols-2">
-          {/* Industry */}
-          <Reveal>
-            <Card className="card-lift h-full space-y-3">
-              <div>
-                <span className="label">Industry</span>
-                <h3 className="mt-2 text-lg">
-                  {resumeSections.workExperience[0].title}
-                </h3>
-                <p className="text-sm text-muted">
-                  {resumeSections.workExperience[0].company} · {resumeSections.workExperience[0].time}
-                </p>
-              </div>
-              <ul className="list-disc space-y-1.5 pl-4 text-sm text-muted leading-relaxed">
-                {resumeSections.workExperience[0].bullets
-                  .slice(0, 2)
-                  .map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-              </ul>
-            </Card>
-          </Reveal>
-
-          {/* Research */}
-          <Reveal delay={0.1}>
-            <Card className="card-lift h-full space-y-3">
-              <div>
-                <span className="label">Research</span>
-                <h3 className="mt-2 text-lg">
-                  {resumeSections.researchExperience[0].title}
-                </h3>
-                <p className="text-sm text-muted">
-                  {resumeSections.researchExperience[0].lab}, {resumeSections.researchExperience[0].institution} · {resumeSections.researchExperience[0].time}
-                </p>
-              </div>
-              <p className="text-sm text-muted">
-                <span className="italic">Advisor: {resumeSections.researchExperience[0].advisor}</span>
-              </p>
-              <p className="text-sm font-medium text-ink">
-                {resumeSections.researchExperience[0].topic}
-              </p>
-            </Card>
-          </Reveal>
+      <section aria-labelledby="work-title" className="work-index">
+        <h2 id="work-title">Selected work</h2>
+        <article className="feature-story">
+          <Photo image={presenting} caption="Discussing our findings at CHI EA 2026, Barcelona." />
+          <div>
+            <h3>When the tracker goes quiet</h3>
+            <p>In our CHI EA 2026 study, a watch might count steps while a notebook holds the workout. We followed the young adults in urban India making those systems work.</p>
+            <Link className="story-link" href="/research/adaptive-fitness-tracking/">Read the fitness study</Link>
+          </div>
+        </article>
+        <div className="paired-stories">
+          <Link href="/work/synarchy/"><h3>What does AI change about earning a living?</h3><p>For a Synarchy Consulting report, tracing what the evidence says about AI use, work and earnings across 54 African countries.</p><span className="story-link">Read the summary</span></Link>
+          <Link href="/projects/glioma-mri-pipeline/"><h3>From a brain scan to a reviewable overlay</h3><p>At Cloud Ambassadors, training a tumor segmentation model and building a viewer to inspect its predictions.</p><span className="story-link">Explore the MRI case study</span></Link>
         </div>
-        <Reveal delay={0.15}>
-          <div className="mt-8">
-            <InteractiveHoverButton href="/resume" text="View full resume" />
-          </div>
-        </Reveal>
-      </Section>
-
-      {/* Projects */}
-      <Section
-        id="projects"
-        title="Projects"
-        description="Selected work in AI, Computer Vision, and Machine Learning."
-        variant="featured"
-        ordinal={2}
-      >
-        <div className="grid gap-4 grid-cols-1 md:grid-cols-3">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} compact />
-          ))}
-        </div>
-        <Reveal delay={0.2}>
-          <div className="mt-8">
-            <InteractiveHoverButton href="/projects" text="View all projects" />
-          </div>
-        </Reveal>
-      </Section>
-
-      {/* Contact - Lazy loaded */}
-      <Suspense fallback={
-        <section className="py-16 md:py-24 px-4 md:px-6">
-          <div className="max-w-5xl mx-auto h-[500px] flex items-center justify-center">
-            <div className="text-muted">Loading...</div>
-          </div>
-        </section>
-      }>
-        <ContactSection />
-      </Suspense>
+      </section>
+      <section className="current-note">
+        <h2>What I’m working towards</h2>
+        <div><p>I finished my degree at IIIT Hyderabad this December, and my research continues: the fitness follow-up and a study of how dating-app users present themselves. I want to build and evaluate AI systems with the people whose relationships and decisions they affect.</p>
+        <Link className="story-link" href="/research/#current">Current research</Link></div>
+      </section>
+      <LandingContact />
     </main>
   )
 }
