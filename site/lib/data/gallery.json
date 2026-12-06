@@ -1,6 +1,24 @@
 {
   "photography": [
     {
+      "src": "/photos/sunset.webp",
+      "width": 1024,
+      "height": 768,
+      "caption": "Last light on the horizon"
+    },
+    {
+      "src": "/photos/rainy-day.webp",
+      "width": 1050,
+      "height": 1400,
+      "caption": "Streetlights after rain"
+    },
+    {
+      "src": "/photos/milky-way.webp",
+      "width": 360,
+      "height": 480,
+      "caption": "The Milky Way above the trees"
+    },
+    {
       "src": "/photos/charminar-hyd.webp",
       "width": 1050,
       "height": 1400,
@@ -11,12 +29,6 @@
       "width": 768,
       "height": 1024,
       "caption": "The Matterhorn"
-    },
-    {
-      "src": "/photos/milky-way.webp",
-      "width": 360,
-      "height": 480,
-      "caption": "Milky Way"
     },
     {
       "src": "/photos/montserrat.webp",
@@ -37,12 +49,6 @@
       "caption": "The lake below the ridge"
     },
     {
-      "src": "/photos/rainy-day.webp",
-      "width": 1050,
-      "height": 1400,
-      "caption": "Rain after dark"
-    },
-    {
       "src": "/photos/sky.webp",
       "width": 768,
       "height": 1024,
@@ -53,12 +59,6 @@
       "width": 768,
       "height": 1024,
       "caption": "Snowfield"
-    },
-    {
-      "src": "/photos/sunset.webp",
-      "width": 1024,
-      "height": 768,
-      "caption": "Sunset"
     },
     {
       "src": "/photos/temple-2.webp",

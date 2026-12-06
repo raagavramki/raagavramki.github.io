@@ -2,11 +2,8 @@ import Album from "@/components/Album"
 import gallery from "@/lib/data/gallery.json"
 import Link from "next/link"
 import Image from "next/image"
-import Photo from "@/components/Photo"
 
 const portrait = { src: "/photos/portrait.webp", width: 788, height: 1400 }
-const hikeOne = { src: "/photos/hikeOne.webp", width: 1400, height: 788 }
-const hikeTwo = { src: "/photos/hikeTwo.webp", width: 1400, height: 788 }
 
 export const metadata = { title: "About", alternates: { canonical: "/about/" } }
 
@@ -25,10 +22,6 @@ export default function AboutPage() {
       <section className="mt-12 folio-section interests-page">
         <h2>Outside work</h2>
         <p>I enjoy photography, hiking and spending time in nature.</p>
-        <div className="grid items-start gap-5 sm:grid-cols-2">
-          <Photo image={hikeOne} caption="On a snow-covered ridge." />
-          <Photo image={hikeTwo} caption="Evergreens along the trail." />
-        </div>
         <h3>Photography</h3>
         <Album entries={gallery.photography} />
         <h3>Reading</h3>
