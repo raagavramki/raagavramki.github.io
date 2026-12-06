@@ -21,6 +21,17 @@ export const publications: Publication[] = [
     status: "published",
     caseStudySlug: "adaptive-fitness-tracking",
   },
+  {
+    id: "generative-ai-gulf",
+    title: "Impact and Perception of Generative AI and Related Automation Tools in the Gulf Region",
+    authors: ["V. Pangracious", "N. Ben Hadj-Alouane", "Z. Chu", "Raagav Ramakrishnan"],
+    year: 2025,
+    venue: "Shaping the Future of Development in the GCC",
+    publisher: "Springer Nature Singapore",
+    pages: "121–136",
+    doi: "https://doi.org/10.1007/978-981-96-7963-8_6",
+    status: "published",
+  },
 ]
 
 export const getPublication = (id: string) => publications.find((p) => p.id === id)

@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import CTA from "@/components/CTA"
-import Interests from "@/components/Interests"
 import PublicationEntry from "@/components/PublicationEntry"
 import Reveal from "@/components/Reveal"
 import { RichText } from "@/components/Tbd"
@@ -20,6 +18,7 @@ import {
 
 export const metadata: Metadata = {
   title: "CV",
+  alternates: { canonical: "/resume/" },
   description:
     "Raagav Ramakrishnan's CV: education, HCI research, publications, medical imaging and ML systems experience, projects and skills.",
 }
@@ -32,7 +31,6 @@ const sections = [
   { id: "projects", label: "Projects" },
   { id: "leadership", label: "Leadership" },
   { id: "skills", label: "Skills" },
-  { id: "interests", label: "Interests" },
 ]
 
 const research = experienceByKind("research")
@@ -57,8 +55,7 @@ export default function ResumePage() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="lead mt-6 max-w-2xl">
-              I study how people live with technology and build the machine learning systems to match. I have published
-              qualitative HCI research at CHI EA 2026 and I work on medical-imaging ML on Google Cloud.
+              My work spans HCI field research at IIIT Hyderabad, evidence synthesis at Synarchy, and machine learning engineering at Cloud Ambassadors.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
@@ -66,9 +63,9 @@ export default function ResumePage() {
           </Reveal>
           <Reveal delay={0.2}>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <CTA href={profile.cvUrl} variant="primary" external>
+              <a href={profile.cvUrl} download="Raagav_Ramakrishnan_CV.pdf" className="btn btn-primary">
                 Download CV (PDF)
-              </CTA>
+              </a>
               <a href={`mailto:${profile.email}`} className={linkClass}>
                 {profile.email}
               </a>
@@ -196,7 +193,7 @@ export default function ResumePage() {
         <div className="container max-w-4xl">
           <Reveal>
             <h2 className="text-2xl font-serif">Industry</h2>
-            <p className="mb-10 mt-3 max-w-2xl text-muted">Applied machine learning, from medical imaging to production pipelines.</p>
+            <p className="mb-10 mt-3 max-w-2xl text-muted">Consulting research and machine learning engineering.</p>
           </Reveal>
           <div className="space-y-8">
             {industry.map((job, i) => (
@@ -242,7 +239,7 @@ export default function ResumePage() {
           <Reveal>
             <h2 className="text-2xl font-serif">Projects</h2>
             <p className="mb-10 mt-3 max-w-2xl text-muted">
-              Medical imaging, language models and ML fundamentals. Projects with a case study link to the full write-up.
+              Coursework in computer vision, language models, ML fundamentals and hardware. Projects with a case study link to the full write-up.
             </p>
           </Reveal>
           <div className="space-y-10">
@@ -343,23 +340,13 @@ export default function ResumePage() {
         </div>
       </section>
 
-      {/* Interests */}
-      <section id="interests" className="section-featured">
-        <div className="container max-w-4xl">
-          <Reveal>
-            <h2 className="mb-10 text-2xl font-serif">Interests</h2>
-          </Reveal>
-          <Interests />
-        </div>
-      </section>
-
       <section className="section-quiet pb-20">
         <div className="container max-w-4xl">
           <Reveal>
             <div className="flex flex-wrap items-center gap-4">
-              <CTA href={profile.cvUrl} variant="primary" external>
+              <a href={profile.cvUrl} download="Raagav_Ramakrishnan_CV.pdf" className="btn btn-primary">
                 Download CV (PDF)
-              </CTA>
+              </a>
               <Link href="/contact/" className={linkClass}>
                 Get in touch →
               </Link>

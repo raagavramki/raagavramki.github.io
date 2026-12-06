@@ -104,7 +104,7 @@ export const projectFilters: { key: ProjectFilter; label: string }[] = [
 
 /** Display order and framing for the projects page. */
 export const projectGroups: { key: ProjectCategory; title: string; blurb: string }[] = [
-  { key: "vision", title: "Computer Vision & Medical Imaging", blurb: "Segmentation and recognition, from brain-tumour MRI to OCR." },
+  { key: "vision", title: "Computer Vision", blurb: "Vision transformers and fully convolutional networks for image segmentation." },
   { key: "nlp", title: "Language Models & Agents", blurb: "Retrieval-augmented agents and multilingual language models." },
   { key: "ml", title: "Machine Learning Foundations", blurb: "Models built from scratch to understand how they learn." },
   { key: "systems", title: "Hardware & Signals", blurb: "Processors, chip design and communication systems." },

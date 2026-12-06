@@ -5,7 +5,8 @@ import Reveal from "@/components/Reveal"
 import { archiveProjects, projectFilters, projectGroups, publicEngineering } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Projects",
+  title: "Course Projects",
+  alternates: { canonical: "/projects/" },
   description:
     "Engineering and machine learning work: retrieval-augmented agents, multilingual language models, computer vision and hardware systems, with detailed case studies.",
 }
@@ -21,12 +22,11 @@ export default function ProjectsPage() {
             <span className="label">Projects</span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h1 className="mb-6 mt-6 text-3xl font-serif md:text-4xl">Engineering &amp; ML work</h1>
+            <h1 className="mb-6 mt-6 text-3xl font-serif md:text-4xl">Course projects</h1>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mb-12 max-w-2xl text-muted">
-              Medical imaging research, language models and agents, ML built from scratch, and hardware. Projects with a
-              case study explain the problem, my role, the design and the evidence; the rest link to their code.
+              Selected coursework from IIIT Hyderabad in language models, computer vision and hardware. Explore the write-ups or open the code for each experiment.
             </p>
           </Reveal>
           <ProjectsBrowser

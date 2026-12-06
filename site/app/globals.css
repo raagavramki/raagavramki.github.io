@@ -235,3 +235,9 @@ img {
   }
 
 }
+
+@layer components {
+  .story-link { @apply mt-4 inline-block underline underline-offset-4 focus-ring; }
+  .folio-row { @apply grid items-baseline gap-2 border-t border-line py-6 focus-ring md:grid-cols-[1fr_2fr_auto]; }
+  .folio-section { @apply space-y-5 border-t border-line py-10 md:py-14; }
+}

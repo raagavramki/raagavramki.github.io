@@ -16,7 +16,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
     meta: [
       { label: "Period", value: "Nov 2025" },
       { label: "Stack", value: "Python, PyTorch, HuggingFace, FAISS, Elasticsearch, FastAPI" },
-      { label: "My role", value: "Sole developer: ingestion, retrieval, agent and UI" },
+      { label: "My role", value: "Retrieval pipeline, with contributions to the executor and interface" },
     ],
     sections: [
       {
@@ -26,7 +26,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
           "General-purpose language models answer anatomy questions fluently but without citing a source. The goal was a subject-matter-expert assistant whose answers are retrieved from a curated textbook collection.",
         ],
       },
-      { id: "role", title: "My role", paragraphs: ["I implemented the full pipeline: batch ingestion, multi-granularity chunk-graph construction, BioLORD embedding generation, hybrid FAISS/Elasticsearch search with BGE reranking, the custom LangChain-style reasoning and tool-calling layer, and the browser UI and export toolchain."] },
+      { id: "role", title: "My role", paragraphs: ["A teammate and I built the agent. I developed the retrieval pipeline and contributed to the agent executor and chat interface."] },
       {
         id: "design",
         title: "System design",
@@ -168,11 +168,11 @@ export const engineeringCaseStudies: CaseStudy[] = [
     methodLine: "MONAI SwinUNETR on BraTS 2024, sliding-window inference, NIfTI to DICOM, Orthanc + OHIF, GCP/Vertex AI",
     statusLabel: "Research project, Cloud Ambassadors",
     summary:
-      "A personal research project under Cloud Ambassadors' guidance, built on the open BraTS 2024 post-treatment glioma data. It covers training a SwinUNETR segmentation model on four MRI sequences, sliding-window inference, conversion of predictions to DICOM, and a viewer stack (Orthanc PACS, OHIF and a React viewer) that shows colour-coded tumour sub-regions, with GCP deployment.",
+      "A Hitbase research prototype at Cloud Ambassadors, built on the open BraTS 2024 post-treatment glioma data. It covers training a SwinUNETR segmentation model on four MRI sequences, sliding-window inference, conversion of predictions to DICOM, and a viewer stack (Orthanc PACS, OHIF and a React viewer) that shows colour-coded tumour sub-regions, with GCP deployment.",
     seoDescription: "Glioma MRI segmentation with SwinUNETR on BraTS 2024 and a DICOM/PACS/OHIF visualization pipeline.",
     meta: [
-      { label: "Context", value: "Personal research project under Cloud Ambassadors' guidance" },
-      { label: "Period", value: "Dec 2024 – Present" },
+      { label: "Context", value: "Hitbase at Cloud Ambassadors" },
+      { label: "Period", value: "Nov 2025 – June 2026" },
       { label: "Data", value: "BraTS 2024 (open challenge data)" },
       { label: "My role", value: "Training stack, inference, DICOM conversion and viewer integration" },
     ],
@@ -182,7 +182,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
         title: "Problem and motivation",
         paragraphs: ["Segmentation scores alone do not help a radiologist; predictions must be viewable in tools they already use."],
       },
-      { id: "role", title: "My role", paragraphs: ["This was a personal research project run under Cloud Ambassadors' guidance, using only open BraTS data. I built the training and inference code, the NIfTI-to-DICOM conversion, and the connection to the PACS and viewer."] },
+      { id: "role", title: "My role", paragraphs: ["This was a prototype built at Hitbase within Cloud Ambassadors, using only open BraTS data. I built the training and inference code, the NIfTI-to-DICOM conversion, and the connection to the PACS and viewer."] },
       {
         id: "design",
         title: "System design",
@@ -242,7 +242,6 @@ export const engineeringCaseStudies: CaseStudy[] = [
 ]
 
 export const archiveProjects: ArchiveProject[] = [
-  { category: "vision", meta: "Computer Vision", title: "Glioma MRI Segmentation Pipeline", slug: "glioma-mri-pipeline", desc: "SwinUNETR segmentation of post-treatment glioma on BraTS 2024, with DICOM conversion and a PACS/OHIF viewer so results can be inspected clinically.", tags: ["PyTorch", "MONAI", "BraTS 2024"] },
   { category: "nlp", meta: "NLP & Agents", title: "Neuroanatomy SME Agent", slug: "neuroanatomy-sme-agent", desc: "Retrieval-augmented neuroanatomy Q&A and quiz agent with hybrid search and reranking.", tags: ["HuggingFace", "PyTorch", "LangChain"], href: "https://github.com/raagavramki/Subject-Matter-Expert-Agentic-AI" },
   { category: "nlp", meta: "NLP & Agents", title: "Multilingual SLM", slug: "multilingual-slm", desc: "3B-token English/Tamil/Mizo corpus, 96k Unigram tokenizer, 140M-parameter Gemma3-style LM, LoRA fine-tuning.", tags: ["HuggingFace", "PyTorch", "LoRA"], href: "https://github.com/raagavramki/multilingual-slm" },
   { category: "vision", meta: "Computer Vision", title: "Vision Transformers from Scratch", desc: "ViT and Differential ViT on CIFAR-10: 83.69% (ViT) and 84.38% (DiffViT) after benchmarking 11 configurations; DINO attention maps.", tags: ["PyTorch", "Transformers", "CIFAR-10"], href: "https://github.com/raagavramki/vision-transformer" },

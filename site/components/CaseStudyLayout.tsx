@@ -1,3 +1,4 @@
+import FitnessStory from "./FitnessStory"
 import Link from "next/link"
 
 import ArtifactLinks from "@/components/ArtifactLinks"
@@ -26,7 +27,7 @@ function Diagram({ diagram }: { diagram: NonNullable<CaseStudySection["diagram"]
 
 export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
   const isResearch = study.kind === "research"
-  const back = isResearch ? { href: "/research/", label: "All research" } : { href: "/projects/", label: "All projects" }
+  const back = isResearch ? { href: "/research/", label: "All research" } : study.slug === "glioma-mri-pipeline" ? { href: "/work/", label: "Professional work" } : { href: "/projects/", label: "Course projects" }
   const pub = study.publicationId ? getPublication(study.publicationId) : undefined
 
   return (
@@ -59,6 +60,7 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
             <RichText text={study.summary} />
           </p>
 
+          {study.slug === "adaptive-fitness-tracking" && <FitnessStory />}
           <TableOfContents items={study.sections.map(({ id, title }) => ({ id, title }))} />
 
           <div className="mt-10 space-y-12">

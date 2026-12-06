@@ -1,62 +1,27 @@
-import type { Metadata } from "next"
-
+import Link from "next/link"
 import PublicationEntry from "@/components/PublicationEntry"
-import Reveal from "@/components/Reveal"
-import WorkCard from "@/components/WorkCard"
-import { publications, publicResearch, researchQuestions } from "@/lib/content"
+import { publications } from "@/lib/content"
 
-export const metadata: Metadata = {
-  title: "Research",
-  description:
-    "Research in Human-Computer Interaction and human-AI interaction: everyday technology use, self-tracking, social computing and adaptive systems. Publications and case studies.",
-  alternates: { canonical: "/research/" },
-}
+export const metadata = { title: "HCI Research", alternates: { canonical: "/research/" } }
 
 export default function ResearchPage() {
-  const studies = publicResearch()
-
   return (
-    <main id="main">
-      <section className="section-hero">
-        <div className="container max-w-4xl">
-          <Reveal delay={0.05}>
-            <h1 className="mb-6 text-3xl font-serif md:text-4xl">Research</h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="lead mb-10 max-w-2xl">
-              My research looks at everyday use of technology, human&ndash;AI interaction, social computing, digital health
-              and adaptive systems, combining qualitative fieldwork with technical implementation.
-            </p>
-          </Reveal>
-          <h2 className="mb-4 text-xl font-serif">Questions I am working on</h2>
-          <ul className="list-disc space-y-3 pl-5 text-muted">
-            {researchQuestions.map((q) => (
-              <li key={q}>{q}</li>
-            ))}
-          </ul>
-        </div>
+    <main id="main" className="container max-w-4xl py-16">
+      <h1 className="mb-10">HCI Research</h1>
+      <section className="folio-section">
+        <p className="label">CHI EA 2026 · Field research</p>
+        <h2>How young adults in urban India make fitness tracking their own</h2>
+        <p>A watch can count steps while a notebook records a workout. In interviews and gym visits, we studied how people assembled their own routines and when they chose to put a tracker away.</p>
+        <Link className="story-link" href="/research/adaptive-fitness-tracking/">From fieldwork to the poster and beyond →</Link>
       </section>
-
-      <section id="publications" className="section-featured">
-        <div className="container max-w-4xl">
-          <h2 className="mb-10 text-2xl font-serif">Publications</h2>
-          <div className="space-y-10">
-            {publications.map((p) => (
-              <PublicationEntry key={p.id} pub={p} />
-            ))}
-          </div>
-        </div>
+      <section className="folio-section" id="publications">
+        <h2>Publications</h2>
+        {publications.map(pub => <PublicationEntry key={pub.id} pub={pub} />)}
       </section>
-
-      <section id="case-studies" className="section">
-        <div className="container">
-          <h2 className="mb-10 text-2xl font-serif">Research case studies</h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            {studies.map((s) => (
-              <WorkCard key={s.slug} study={s} />
-            ))}
-          </div>
-        </div>
+      <section className="folio-section" id="current">
+        <p className="label">Current research</p>
+        <h2>Dating profiles and self-presentation</h2>
+        <p>I’ve conducted five interviews with dating-app users in urban India about the choices behind their profiles. I’m interested in what they want others to see, how they decide which suggestions to accept, and where AI assistance fits into that process.</p>
       </section>
     </main>
   )
