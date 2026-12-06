@@ -77,6 +77,18 @@
       "width": 360,
       "height": 480,
       "caption": "From the cabin window"
+    },
+    {
+      "src": "/images/himalayas.webp",
+      "width": 768,
+      "height": 1024,
+      "caption": "Over the Himalayas"
+    },
+    {
+      "src": "/images/water-and-sun.webp",
+      "width": 1024,
+      "height": 768,
+      "caption": "Sun over the water"
     }
   ],
   "debate": [
