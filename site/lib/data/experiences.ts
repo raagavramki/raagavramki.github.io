@@ -105,10 +105,10 @@ export const education = [
 
 /** From the CV's "Additional Experience" block. */
 export const additional = [
-  { title: "SportsHCI program committee member", time: "2026" },
+  { href: "https://www.sportshci2026.com/program-committee", title: "SportsHCI program committee member", time: "2026" },
   { title: "Teaching assistant, Ethics in Research", time: "Feb – May 2026" },
-  { title: "IDEOU Foundations in Design Thinking, with applied user research projects", time: "Aug 2021" },
-  { title: 'TEDx Talk: "Clarity in a Changing World"', time: "Mar 2022" },
+  { href: "https://www.credential.net/b99370c2-d046-4e9d-9453-cd5fe3d36ce7", title: "IDEOU Foundations in Design Thinking, with applied user research projects", time: "Aug 2021" },
+  { href: "https://www.ted.com/talks/raagav_ramakrishnan_clarity_in_a_changing_world", title: 'TEDx Talk: "Clarity in a Changing World"', time: "Mar 2022" },
 ]
 
 export const experienceByKind = (kind: Experience["kind"]) => experiences.filter((e) => e.kind === kind)

@@ -8,15 +8,15 @@ export const researchCaseStudies: CaseStudy[] = [
     title: "Everyday HCI of Adaptive Fitness: The Bricolage of Self-Tracking in Urban India",
     problem: "How do young fitness practitioners in urban India adopt, negotiate and repurpose self-tracking technologies built around global assumptions?",
     methodLine: "24 semi-structured interviews + gym observation; inductive coding, affinity mapping; bricolage as analytical lens",
-    statusLabel: "Published, CHI EA 2026",
+    statusLabel: "Ongoing research",
     summary:
       "Digital fitness technologies assume stable users, universal meanings of fitness and access to advanced tools. In urban India, infrastructure limits and local context complicate those assumptions. Using bricolage as an analytical lens, this study draws on literature and qualitative fieldwork with 24 young fitness practitioners to show three themes: the creation of hybrid self-tracking ecologies, technology domestication through selective appropriation, and adaptation of tracking to local socio-material contexts. Fitness emerges as a situated, relational practice shaped by resource constraints and interpretive self-tracking.",
     seoDescription:
       "CHI EA 2026 qualitative study of how young practitioners in urban India repurpose fitness trackers through bricolage: hybrid ecologies, selective appropriation and local adaptation.",
     meta: [
-      { label: "Venue", value: "CHI EA '26, Barcelona, 13-17 April 2026 (5 pages)" },
+      { label: "Poster presentation", value: "CHI EA '26, Barcelona, 13-17 April 2026 (5 pages)" },
       { label: "Affiliation", value: "IIIT Hyderabad" },
-      { label: "Period", value: "Jan 2025 – Apr 2026" },
+      { label: "Period", value: "January 2025 – ongoing" },
       { label: "Collaborators", value: "Shivam Singh, Chetan Mahipal, Prof. Nimmi Rangaswamy" },
       {
         label: "My role",
@@ -87,9 +87,9 @@ export const researchCaseStudies: CaseStudy[] = [
       },
       {
         id: "limitations",
-        title: "Limitations and future work",
+        title: "Scope of the poster study",
         paragraphs: [
-          "The paper is an interpretive account bound to the scope of its qualitative dataset and settings (two cities, a young and mostly male sample), not a standardised model of fitness practice. The authors propose extending it to a full paper with a longer literature review and more diverse qualitative data. The findings on this page come from the CHI EA dataset only.",
+          "The paper is an interpretive account bound to the scope of its qualitative dataset and settings (two cities, a young and mostly male sample), not a standardised model of fitness practice. The findings in this section refer to the original 24 participants.",
         ],
       },
     ],

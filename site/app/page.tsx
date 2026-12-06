@@ -1,40 +1,43 @@
 import Link from "next/link"
 import Photo from "@/components/Photo"
+import LandingContact from "@/components/LandingContact"
 
 const presenting = { src: "/photos/presenting.webp", width: 1182, height: 665 }
 
-const stories = [
-  ["HCI research", "How young adults track fitness in urban India", "/research/adaptive-fitness-tracking/", "CHI EA 2026"],
-  ["Synarchy Consulting", "Young Africans and the AI landscape", "/work/#synarchy", "Research report"],
-  ["Cloud Ambassadors · Hitbase", "From a brain MRI to a segmentation overlay", "/projects/glioma-mri-pipeline/", "Research prototype"],
-]
-
 export default function HomePage() {
   return (
-    <main id="main" className="container pb-20">
-      <section className="grid items-center gap-10 py-12 md:grid-cols-[1.2fr_1fr] md:py-20">
-        <div>
-          <h1>Raagav Ramakrishnan</h1>
-          <p className="lead mt-6 max-w-xl">I study how people fit technology into their lives. At IIIT Hyderabad, I’ve been following the ways people use apps, notebooks and one another to make sense of their fitness.</p>
-          <Link className="story-link" href="/research/">Explore my research →</Link>
+    <main id="main" className="container pb-14">
+      <section className="cover">
+        <div className="cover-copy">
+          <p className="label">Human–computer interaction &amp; machine learning</p>
+          <h1>Raagav<br /><em>Ramakrishnan</em></h1>
+          <p className="cover-intro">I study how people fit technology into their lives, and build systems around what I learn.</p>
+          <Link className="cover-link" href="/about/">About me <span aria-hidden="true">↗</span></Link>
         </div>
-        <Photo image={presenting} caption="Presenting our fitness self-tracking research at CHI 2026 in Barcelona." priority />
+        <iframe className="field-cards" title="Interactive field cards by Hairline" src="/hairline/index.html" />
       </section>
-      <section>
-        <h2 className="mb-6">Selected work</h2>
-        {stories.map(([context, title, href, format]) => (
-          <Link key={href} href={href} className="folio-row group">
-            <span className="label">{context}</span>
-            <span className="font-serif text-2xl group-hover:underline">{title}</span>
-            <span className="text-sm text-muted">{format} ↗</span>
-          </Link>
-        ))}
+      <section aria-labelledby="work-title" className="work-index">
+        <h2 id="work-title">Selected work</h2>
+        <article className="feature-story">
+          <Photo image={presenting} caption="Discussing our findings at CHI 2026, Barcelona." />
+          <div>
+            <p className="label">Field research · IIIT Hyderabad</p>
+            <h3>When the tracker goes quiet</h3>
+            <p>In urban India, a watch might count steps while a notebook holds the workout. We followed the people making those systems work.</p>
+            <Link className="story-link" href="/research/adaptive-fitness-tracking/">Read the fitness study →</Link>
+          </div>
+        </article>
+        <div className="paired-stories">
+          <Link href="/work/#synarchy"><span className="label">Synarchy Consulting · Research report</span><h3>What does AI change about earning a living?</h3><p>Tracing the evidence on AI and work across 54 African countries.</p><span className="story-link">Read about the report →</span></Link>
+          <Link href="/projects/glioma-mri-pipeline/"><span className="label">Cloud Ambassadors · Hitbase</span><h3>From a brain scan to a reviewable overlay</h3><p>Training a segmentation model and building the viewer to inspect its predictions.</p><span className="story-link">Explore the MRI prototype →</span></Link>
+        </div>
       </section>
-      <section className="max-w-2xl pt-16">
+      <section className="current-note">
         <h2>What I’m working towards</h2>
-        <p className="mt-4">I’m interviewing dating-app users about how they choose to present themselves. I want to build and evaluate AI systems with the people whose relationships and decisions they affect.</p>
-        <Link className="story-link" href="/research/#current">Current research →</Link>
+        <div><p>I’m interviewing dating-app users about how they choose to present themselves. I want to build and evaluate AI systems with the people whose relationships and decisions they affect.</p>
+        <Link className="story-link" href="/research/#current">Current research →</Link></div>
       </section>
+      <LandingContact />
     </main>
   )
 }

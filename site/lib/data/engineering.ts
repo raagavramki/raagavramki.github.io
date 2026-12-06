@@ -168,7 +168,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
     methodLine: "MONAI SwinUNETR on BraTS 2024, sliding-window inference, NIfTI to DICOM, Orthanc + OHIF, GCP/Vertex AI",
     statusLabel: "Research project, Cloud Ambassadors",
     summary:
-      "A Hitbase research prototype at Cloud Ambassadors, built on the open BraTS 2024 post-treatment glioma data. It covers training a SwinUNETR segmentation model on four MRI sequences, sliding-window inference, conversion of predictions to DICOM, and a viewer stack (Orthanc PACS, OHIF and a React viewer) that shows colour-coded tumour sub-regions, with GCP deployment.",
+      "At Hitbase I trained a model to outline tumour regions in brain MRI scans. To inspect its mistakes, I needed to see each predicted region on the slice it came from. I converted the scans and masks to DICOM and built a prototype for viewing them together.",
     seoDescription: "Glioma MRI segmentation with SwinUNETR on BraTS 2024 and a DICOM/PACS/OHIF visualization pipeline.",
     meta: [
       { label: "Context", value: "Hitbase at Cloud Ambassadors" },
@@ -187,7 +187,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
         id: "design",
         title: "System design",
         diagram: {
-          caption: "Components of the pipeline; no source code is reproduced here.",
+          caption: "How a scan becomes a reviewable overlay.",
           steps: [
             { label: "BraTS 2024 data", note: "T1, T1c, T2, FLAIR volumes" },
             { label: "Training", note: "MONAI SwinUNETR, 128^3 patches, Dice-CE loss, early stopping" },
@@ -221,7 +221,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
           ],
         },
         paragraphs: [
-          "At the best augmented epoch, HD95 was about 3.40. Dice is a mean over the sub-regions. The target of above 0.85 has not been reached.",
+          "The augmented run reached a mean Dice of 0.778 across tumour sub-regions on the BraTS validation data. We had no clinical partner to evaluate the viewer in practice, so the project ended at the prototype stage.",
         ],
       },
       {
@@ -234,9 +234,8 @@ export const engineeringCaseStudies: CaseStudy[] = [
           "Data augmentation made the biggest difference between the two runs (mean Dice 0.660 to 0.778).",
         ],
       },
-      { id: "next", title: "Next steps", paragraphs: ["Compare nnU-Net and SegResNet, try a larger feature size, and run loss-weight ablations."] },
     ],
-    artifacts: [],
+    artifacts: [{ label: "MRI project repository", href: "https://github.com/raagavramki/Hitbase-MRI", kind: "code" }],
     featuredOrder: 3,
   },
 ]

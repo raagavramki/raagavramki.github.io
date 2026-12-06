@@ -1,20 +1,21 @@
 import "./globals.css"
 import type { Metadata } from "next"
-import { Cormorant_Garamond, IBM_Plex_Mono, Inter } from "next/font/google"
+import { Instrument_Serif, IBM_Plex_Mono, DM_Sans } from "next/font/google"
 
 import Footer from "@/components/Footer"
 import Navbar from "@/components/Navbar"
-import HorizonHero from "@/components/HorizonHero"
+
 
 // Optimized: Only load weights actually used
-const serif = Cormorant_Garamond({
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["600"], // Only medium weight for headings
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 })
 
-const sans = Inter({
+const sans = DM_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"], // Removed 300 (not used)
   variable: "--font-sans",
@@ -68,8 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`${serif.variable} ${sans.variable} ${mono.variable} antialiased`}>
-        {/* Fixed shader background - visible across all pages */}
-        <HorizonHero />
+
         {/* All content above shader */}
         <div className="relative z-10">
           <a className="skip-link" href="#main">

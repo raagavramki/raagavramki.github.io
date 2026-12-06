@@ -314,7 +314,7 @@ export default function ResumePage() {
             <ul className="space-y-2 text-sm text-muted">
               {additional.map((a) => (
                 <li key={a.title} className="flex justify-between gap-4">
-                  <span>{a.title}</span>
+                  {a.href ? <a className="underline underline-offset-4" href={a.href}>{a.title} ↗</a> : <span>{a.title}</span>}
                   <span className="font-mono">{a.time}</span>
                 </li>
               ))}

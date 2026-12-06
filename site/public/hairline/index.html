@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive field cards · Hairline Riffle</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#efece2;color:#303e34;font:12px ui-monospace,monospace}
+#stage{height:100%;min-height:0}
+#stage svg{width:100%;height:100%}
+.controls{padding:8px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d2d1c5}
+button{font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;min-height:32px}
+</style>
+<div id="stage" role="img" aria-label="A tray of index cards that lift as you move across them"></div>
+<div class="controls"><span>Field cards / <output id="read">rest</output></span><button id="play" type="button" aria-pressed="false">Play</button></div>
+<script src="./kernel.js"></script>
+<script>
+function hairline(figure) {
+  const stage = document.getElementById("stage");
+  const play = document.getElementById("play");
+  HL.inject(document);
+  stage.dataset.hairline = figure.name;
+  const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+  figure.mount({stage, svg, read: document.getElementById("read")}, figure.range[1]);
+  let tour;
+  play.onclick = () => {
+    if (tour) { tour.stop(); tour = null; }
+    else { tour = HL.tour(stage, figure.tour); }
+    play.textContent = tour ? "Stop" : "Play";
+    play.setAttribute("aria-pressed", String(Boolean(tour)));
+  };
+}
+</script>
+<script type="module" src="./riffle.js"></script>
+</html>
