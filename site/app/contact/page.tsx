@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import LandingContact from "@/components/LandingContact"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/contact/",
   title: "Contact",
-  alternates: { canonical: "/contact/" },
   description: "Get in touch with Raagav Ramakrishnan about research collaborations and engineering roles.",
-}
+})
 
 export default function ContactPage() {
   return (

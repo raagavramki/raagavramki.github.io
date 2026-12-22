@@ -1,6 +1,12 @@
 import Link from "next/link"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata = { title: "Professional work", alternates: { canonical: "/work/" } }
+export const metadata = pageMeta({
+  path: "/work/",
+  title: "Professional work",
+  description: "Research on AI and earnings in Africa at Synarchy Consulting, and brain MRI segmentation at Cloud Ambassadors.",
+  card: "work",
+})
 
 export default function WorkPage() {
   return (

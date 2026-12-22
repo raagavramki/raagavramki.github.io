@@ -1,15 +1,14 @@
-import type { Metadata } from "next"
-
 import ProjectsBrowser from "@/components/ProjectsBrowser"
 import Reveal from "@/components/Reveal"
 import { archiveProjects, projectFilters, projectGroups, publicEngineering } from "@/lib/content"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/projects/",
   title: "Course projects",
-  alternates: { canonical: "/projects/" },
-  description:
-    "Engineering and machine learning work: retrieval-augmented agents, multilingual language models, computer vision and hardware systems, with detailed case studies.",
-}
+  description: "Coursework from IIIT Hyderabad in language models, computer vision and hardware, with case studies and code.",
+  card: "projects",
+})
 
 export default function ProjectsPage() {
   const publishedSlugs = publicEngineering().map((c) => c.slug)

@@ -4,10 +4,15 @@ import { books } from "@/lib/data/books"
 import gallery from "@/lib/data/gallery.json"
 import Link from "next/link"
 import Image from "next/image"
+import { pageMeta } from "@/lib/seo"
 
 const portrait = { src: "/images/portrait.webp", width: 788, height: 1400 }
 
-export const metadata = { title: "About", alternates: { canonical: "/about/" } }
+export const metadata = pageMeta({
+  path: "/about/",
+  title: "About",
+  description: "How I came to HCI and machine learning from electronics at IIIT Hyderabad, with photographs and the books I have read.",
+})
 
 export default function AboutPage() {
   return (

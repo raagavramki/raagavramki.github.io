@@ -9,6 +9,7 @@ const links = [
   ["/projects/", "Projects"],
   ["/about/", "About"],
   ["/resume/", "CV"],
+  ["/contact/", "Contact"],
 ]
 
 export default function Navbar() {

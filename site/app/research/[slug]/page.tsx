@@ -3,6 +3,8 @@ import { notFound } from "next/navigation"
 
 import CaseStudyLayout from "@/components/CaseStudyLayout"
 import { publicResearch } from "@/lib/content"
+import { getPublication } from "@/lib/data/publications"
+import { citationTags, pageMeta } from "@/lib/seo"
 
 export const dynamicParams = false
 
@@ -14,12 +16,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const study = publicResearch().find((c) => c.slug === slug)
   if (!study) return {}
-  const description = study.seoDescription
+  const pub = study.publicationId ? getPublication(study.publicationId) : undefined
   return {
-    title: study.title,
-    description,
-    alternates: { canonical: `/research/${slug}/` },
-    openGraph: { title: study.title, description, type: "article", url: `/research/${slug}/` },
+    ...pageMeta({
+      path: `/research/${slug}/`,
+      title: study.title,
+      description: study.seoDescription,
+      card: slug === "adaptive-fitness-tracking" ? "fitness" : "research",
+      type: "article",
+    }),
+    ...(pub && { other: citationTags(pub) }),
   }
 }
 

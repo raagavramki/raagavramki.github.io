@@ -1,8 +1,14 @@
 import Link from "next/link"
 import PublicationEntry from "@/components/PublicationEntry"
 import { publications } from "@/lib/content"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata = { title: "HCI research", alternates: { canonical: "/research/" } }
+export const metadata = pageMeta({
+  path: "/research/",
+  title: "HCI research",
+  description: "Fieldwork on fitness tracking in urban India, interviews on dating-app profiles, and publications by Raagav Ramakrishnan.",
+  card: "research",
+})
 
 export default function ResearchPage() {
   return (
