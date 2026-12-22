@@ -15,15 +15,16 @@ His research interests include human–AI interaction, social computing, digital
 
 ## Research and publications
 
-- [Adaptive fitness tracking in urban India](https://raagavramki.github.io/research/adaptive-fitness-tracking/): Qualitative study of how people combine apps, wearables, analog tools, and bodily knowledge. The published CHI EA 2026 study involved 24 participants; a separate 34-participant follow-up remains unpublished.
+- [Adaptive fitness tracking in urban India](https://raagavramki.github.io/research/adaptive-fitness-tracking/): Qualitative study of how people combine apps, wearables, analog tools, and bodily knowledge. The published CHI EA 2026 study involved 24 participants; follow-up work added 10 participants, bringing the total to 34, and remains unpublished.
 - [Everyday HCI of Adaptive Fitness: The Bricolage of Self-Tracking in Urban India](https://doi.org/10.1145/3772363.3798708): CHI EA 2026 paper by Shivam Singh, Raagav Ramakrishnan, Chetan Mahipal, and Nimmi Rangaswamy.
 - [Impact and Perception of Generative AI and Related Automation Tools in the Gulf Region](https://doi.org/10.1007/978-981-96-7963-8_6): 2025 book chapter by V. Pangracious, N. Ben Hadj-Alouane, Z. Chu, and Raagav Ramakrishnan.
+- [Returning to fitness tracking](https://raagavramki.github.io/research/#current): Ongoing, unpublished follow-up on how people adapt, pause, and return to tracking when routines are interrupted.
 - [Dating profiles and self-presentation](https://raagavramki.github.io/research/#current): Ongoing interview-based research on dating-app profiles, agency, and AI assistance.
 
 ## Selected work and projects
 
 - [Young Africans and the AI landscape](https://raagavramki.github.io/work/synarchy/): Raagav's contribution to a Synarchy Consulting report for the Mastercard Foundation, including country indicators and two co-written sections. Partners conducted the fieldwork.
-- [Glioma MRI segmentation and viewer](https://raagavramki.github.io/projects/glioma-mri-pipeline/): Research prototype combining Swin UNETR segmentation, DICOM conversion, and image review tools; the page explains evaluation limitations.
+- [Glioma MRI segmentation and viewer](https://raagavramki.github.io/projects/glioma-mri-pipeline/): Research prototype combining Swin UNETR segmentation, DICOM conversion, and a viewer for checking segmentations; not clinically validated. The page explains evaluation limitations.
 - [Neuroanatomy SME agent](https://raagavramki.github.io/projects/neuroanatomy-sme-agent/): Retrieval-augmented question-answering and quiz agent.
 - [Multilingual small language model](https://raagavramki.github.io/projects/multilingual-slm/): English, Tamil, and Mizo corpus, tokenizer, model pretraining, and LoRA experiments.
 

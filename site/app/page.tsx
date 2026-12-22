@@ -26,7 +26,7 @@ export default function HomePage() {
         </article>
         <div className="paired-stories">
           <Link href="/work/synarchy/"><h3>What does AI change about earning a living?</h3><p>For a Synarchy Consulting report, tracing what the evidence says about AI use, work and earnings across 54 African countries.</p><span className="story-link">Read the summary</span></Link>
-          <Link href="/projects/glioma-mri-pipeline/"><h3>From a brain scan to a reviewable overlay</h3><p>At Cloud Ambassadors, training a tumor segmentation model and building a viewer to inspect its predictions.</p><span className="story-link">Explore the MRI case study</span></Link>
+          <Link href="/projects/glioma-mri-pipeline/"><h3>From a brain scan to a reviewable overlay</h3><p>At Cloud Ambassadors, training a tumor segmentation model and building a viewer for checking its segmentations.</p><span className="story-link">Explore the MRI case study</span></Link>
         </div>
       </section>
       <section className="current-note">
