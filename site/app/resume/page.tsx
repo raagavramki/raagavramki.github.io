@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import ExtLink from "@/components/ExtLink"
@@ -6,13 +5,13 @@ import PublicationEntry from "@/components/PublicationEntry"
 import Reveal from "@/components/Reveal"
 import { profile, publications } from "@/lib/content"
 import { cvEducation, cvLeadership, cvProjects, cvResearch, cvSkills, cvWork, type CvEntry } from "@/lib/data/cv"
+import { pageMeta } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/resume/",
   title: "CV",
-  alternates: { canonical: "/resume/" },
-  description:
-    "Raagav Ramakrishnan's CV: education, HCI research, publications, ML engineering experience, projects and skills.",
-}
+  description: "Raagav Ramakrishnan’s CV: education, HCI research, publications, ML engineering experience, projects and skills.",
+})
 
 const sections = [
   { id: "education", label: "Education" },
@@ -99,7 +98,7 @@ export default function ResumePage() {
       <section className="pt-12 md:pt-16">
         <h1 className="text-4xl font-serif tracking-tight md:text-5xl">{profile.name}</h1>
         <p className="lead mt-5 max-w-2xl">
-          HCI researcher and ML engineer. B.Tech, IIIT Hyderabad, 2026.
+          HCI researcher and ML engineer. B.Tech, IIIT Hyderabad.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a href={profile.cvUrl} download="Raagav_Ramakrishnan_CV.pdf" className="btn btn-primary">

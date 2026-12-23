@@ -185,7 +185,7 @@ export const engineeringCaseStudies: CaseStudy[] = [
           "A mask and a scan can have the same dimensions and still disagree about left and right. During the release audit we found mirrored masks and DICOM tags that described a different orientation from the pixels. I corrected them and added a numerical alignment check, which the viewer depends on as much as it depends on the model.",
         ],
       },
-      { id: "role", title: "My role", paragraphs: ["This was a prototype built at Hitbase within Cloud Ambassadors, using only open BraTS data. I built the training and inference code, the NIfTI-to-DICOM conversion, and the connection to the PACS and viewer."] },
+      { id: "role", title: "My role", paragraphs: ["This was a prototype built at Hitbase within Cloud Ambassadors, using only open BraTS data. I built the training and inference code, the NIfTI-to-DICOM conversion, and the connection to the PACS and viewer.", "This is a research prototype. It has not been clinically validated and should not be used for diagnosis or treatment."] },
       {
         id: "design",
         title: "Two routes from a scan to an overlay",

@@ -4,7 +4,7 @@ import { Instrument_Serif, IBM_Plex_Mono, DM_Sans } from "next/font/google"
 
 import Footer from "@/components/Footer"
 import Navbar from "@/components/Navbar"
-
+import { SITE_URL, pageMeta } from "@/lib/seo"
 
 // Optimized: Only load weights actually used
 const serif = Instrument_Serif({
@@ -29,17 +29,16 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 })
 
-const SITE_URL = "https://raagavramki.github.io"
 const DESCRIPTION =
   "HCI and human–AI interaction research, and machine learning engineering, by Raagav Ramakrishnan. CHI EA 2026. IIIT Hyderabad."
 
 export const metadata: Metadata = {
+  ...pageMeta({ path: "/", title: "Raagav Ramakrishnan", description: DESCRIPTION }),
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Raagav Ramakrishnan | HCI research & ML systems",
     template: "%s | Raagav Ramakrishnan",
   },
-  description: DESCRIPTION,
   keywords: [
     "Human-Computer Interaction",
     "HCI",
@@ -52,16 +51,6 @@ export const metadata: Metadata = {
     "Raagav Ramakrishnan",
   ],
   authors: [{ name: "Raagav Ramakrishnan" }],
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Raagav Ramakrishnan",
-    description: DESCRIPTION,
-    type: "website",
-    locale: "en_US",
-    url: SITE_URL,
-    siteName: "Raagav Ramakrishnan",
-  },
-  twitter: { card: "summary", title: "Raagav Ramakrishnan", description: DESCRIPTION },
   robots: { index: true, follow: true },
 }
 

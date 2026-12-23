@@ -4,10 +4,15 @@ import { books } from "@/lib/data/books"
 import gallery from "@/lib/data/gallery.json"
 import Link from "next/link"
 import Image from "next/image"
+import { pageMeta } from "@/lib/seo"
 
 const portrait = { src: "/images/portrait.webp", width: 788, height: 1400 }
 
-export const metadata = { title: "About", alternates: { canonical: "/about/" } }
+export const metadata = pageMeta({
+  path: "/about/",
+  title: "About",
+  description: "About Raagav Ramakrishnan: HCI research, machine learning, photography, debate and a shelf of books.",
+})
 
 export default function AboutPage() {
   return (
@@ -15,9 +20,9 @@ export default function AboutPage() {
       <div className="grid gap-10 md:grid-cols-[2fr_1fr]">
         <div className="space-y-5">
           <h1>About me</h1>
-          <p>I studied electronics and communication engineering at IIIT Hyderabad and graduated in December 2026. I came to machine learning through a small frustration. I asked a model to transcribe a handwritten exam, and it could read my handwriting but kept getting the exponents wrong. I wanted to know why.</p>
-          <p>At Hitbase, I trained a brain tumor segmentation model and built a viewer for its predictions. The next questions needed a clinical partner. In my fitness research, I got to start with people directly. In our follow-up interviews and focus groups, hearing how festivals and family obligations reshape what people log changed what I thought a good tracker should support.</p>
-          <p>I want to work as a human–AI interaction researcher who can carry a question from fieldwork through to a working system and back to the people using it. My research did not stop at graduation: I am still working on the fitness follow-up and on a study of dating profiles. In the fitness work, my design implications stopped at recommendations. I want to implement and test them. When someone gets help deciding how to present themselves, which decisions still feel like their own?</p>
+          <p>I’m an HCI researcher and machine learning engineer. I studied Electronics and Communication Engineering at IIIT Hyderabad.</p>
+          <p>My research is about the small ways people bend technology to fit their lives: a paper notebook kept next to a smartwatch, or the choices behind a dating profile. For the fitness study, that meant interviews and field visits to gyms in Hyderabad and Gwalior.</p>
+          <p>I also like building things from scratch. I’ve trained a small language model on English, Tamil and Mizo, and made a viewer that lays a tumor segmentation over the MRI scan it came from. At Synarchy Consulting, I research how AI is affecting work and earnings in Africa.</p>
         </div>
         <Image src={portrait} alt="Raagav Ramakrishnan" className="w-full max-w-xs rounded-sm" />
       </div>

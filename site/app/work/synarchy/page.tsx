@@ -1,17 +1,18 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ComputeFigure, EarningsEvidenceFigure } from "@/components/SynarchyFigures"
 import ExtLink from "@/components/ExtLink"
+import { pageMeta } from "@/lib/seo"
 
 const REPORT_URL = "https://www.synarchygroup.com/hub/publications/young-africans-and-the-ai-landscape"
 const REPORT_PDF = "https://cdn.prod.website-files.com/6737884caf0ff902c010bb62/6afaf3acfcf7fb323d1ef15e_Young-Africans-and-the-AI-Landscape.pdf"
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: "/work/synarchy/",
   title: "Young Africans and the AI landscape",
   description: "My contribution to a Synarchy Consulting report, with the Mastercard Foundation, on whether AI use translates into better work and earnings for young Africans.",
-  alternates: { canonical: "/work/synarchy/" },
-}
+  card: "work",
+})
 
 export default function SynarchyPage() {
   return (
