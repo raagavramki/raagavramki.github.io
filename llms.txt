@@ -1,6 +1,6 @@
 # Raagav Ramakrishnan
 
-> Raagav Ramakrishnan is an HCI researcher and machine learning engineer whose work combines qualitative fieldwork, human–AI interaction research, and the development of ML systems. He graduated from IIIT Hyderabad in 2026 with a B.Tech (Honors) in Electronics and Communication Engineering.
+> Raagav Ramakrishnan is an HCI researcher and machine learning engineer whose work combines qualitative fieldwork, human–AI interaction research, and the development of ML systems. He studied Electronics and Communication Engineering (B.Tech, Honors) at IIIT Hyderabad.
 
 His research interests include human–AI interaction, social computing, digital health, self-tracking, and how AI affects self-presentation and decision-making. His technical work includes medical image segmentation, language models, retrieval-augmented agents, and computer vision. He is open to research collaborations and engineering roles.
 

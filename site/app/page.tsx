@@ -10,7 +10,7 @@ export default function HomePage() {
       <section className="cover">
         <h1>Raagav<br /><em>Ramakrishnan</em></h1>
         <div className="cover-copy">
-          <p className="cover-intro">I pair HCI fieldwork with ML engineering: understand how people use technology, then build for it.</p>
+          <p className="cover-intro">I’m an HCI researcher and machine learning engineer. I study how people make technology fit their lives, and I build language and vision models.</p>
           <Link className="cover-link" href="/about/">About me</Link>
         </div>
       </section>
@@ -30,8 +30,8 @@ export default function HomePage() {
         </div>
       </section>
       <section className="current-note">
-        <h2>What I’m working towards</h2>
-        <div><p>I finished my degree at IIIT Hyderabad this December, and my research continues: the fitness follow-up and a study of how dating-app users present themselves. I want to build and evaluate AI systems with the people whose relationships and decisions they affect.</p>
+        <h2>What I’m working on</h2>
+        <div><p>Two studies: what happens to fitness tracking when a routine gets interrupted, and how dating-app users decide what to show of themselves.</p>
         <Link className="story-link" href="/research/#current">Current research</Link></div>
       </section>
       <LandingContact />
